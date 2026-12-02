@@ -5,6 +5,10 @@
         <f:heading><Title text="{i18n>appTitle}" level="H1" /></f:heading>
         <f:expandedContent><Text text="{i18n>catalogSubtitle}" /></f:expandedContent>
         <f:actions>
+          <Select width="8rem" tooltip="{i18n>languageLabel}" selectedKey="{app>/language}" change=".onLanguageChange">
+            <core:Item key="uk" text="Українська" />
+            <core:Item key="en" text="English" />
+          </Select>
           <Button text="{i18n>signIn}" icon="sap-icon://log" type="Transparent" press=".onSignIn" />
           <Button text="{i18n>register}" type="Transparent" press=".onRegister" />
           <Button text="{i18n>addProduct}" icon="sap-icon://add" type="Emphasized" press=".onAdd" />

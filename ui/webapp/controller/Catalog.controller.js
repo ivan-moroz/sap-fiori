@@ -45,6 +45,10 @@ sap.ui.define([
       binding.filter(filters);
     },
 
+    onLanguageChange: function (event) {
+      this.getOwnerComponent().setLanguage(event.getParameter("selectedItem").getKey());
+    },
+
     onAdd: async function () {
       try {
         if (!this._addDialog) {

@@ -116,6 +116,7 @@ The `approuter/` files are configuration templates. The issuer, audience, scopes
 - Confirms deletion before sending the request; RAP authorization protects the delete operation.
 - Delegates sign-in and account registration to SAP or the configured corporate identity provider.
 - Uses the Horizon theme and supports responsive layouts, busy states, empty results and error messages.
+- Supports Ukrainian and English interface languages, remembers the selected language in browser storage, and defaults from the browser language.
 
 Catalog entries and stock movements are immutable after creation; update is not exposed. A product with stock movement history cannot be deleted, preserving the audit trail.
 
