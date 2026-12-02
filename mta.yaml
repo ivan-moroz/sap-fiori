@@ -1,0 +1,50 @@
+_schema-version: "3.3"
+ID: product-catalog
+version: 1.0.0
+description: SAPUI5 Product Catalog with ABAP RAP OData V4 backend
+parameters:
+  enable-parallel-deployments: true
+modules:
+  - name: product-catalog-ui
+    type: html5
+    path: ui
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npm run build
+      build-result: dist
+    requires:
+      - name: product-catalog-html5-repo-host
+  - name: product-catalog-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      memory: 256M
+      disk-quota: 256M
+    requires:
+      - name: product-catalog-xsuaa
+      - name: product-catalog-html5-repo-runtime
+      - name: product-catalog-destination
+resources:
+  - name: product-catalog-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./approuter/xs-security.json
+  - name: product-catalog-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+  - name: product-catalog-html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+  - name: product-catalog-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite

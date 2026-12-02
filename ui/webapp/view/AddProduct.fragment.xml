@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="addDialog" title="{i18n>addProduct}" stretchOnPhone="true" contentWidth="32rem">
+    <content>
+      <VBox class="productFormContent">
+        <Label text="{i18n>productName}" required="true" labelFor="productName" />
+        <Input id="productName" maxLength="80" required="true" />
+        <Label text="{i18n>category}" required="true" labelFor="category" />
+        <Input id="category" maxLength="40" required="true" />
+        <Label text="{i18n>description}" labelFor="description" />
+        <TextArea id="description" maxLength="255" rows="3" />
+        <Label text="{i18n>price}" required="true" labelFor="price" />
+        <Input id="price" type="Number" required="true" />
+        <Label text="{i18n>currency}" required="true" labelFor="currency" />
+        <Input id="currency" value="USD" maxLength="3" required="true" />
+      </VBox>
+    </content>
+    <beginButton><Button text="{i18n>save}" type="Emphasized" press=".onSave" /></beginButton>
+    <endButton><Button text="{i18n>cancel}" press=".onCancel" /></endButton>
+  </Dialog>
+</core:FragmentDefinition>

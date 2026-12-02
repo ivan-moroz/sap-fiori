@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build and deployment output
+dist/
+build/
+coverage/
+mta_archives/
+.mta/
+
+# Tool and package-manager caches/logs
+.ui5/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+ui5.log
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.pem
+*.key
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

@@ -1,0 +1,30 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "product.catalog",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true },
+    "supportedThemes": ["sap_horizon"]
+  },
+  "sap.ui5": {
+    "resources": {
+      "css": [{ "uri": "css/style.css" }]
+    },
+    "dependencies": { "minUI5Version": "1.120.0", "libs": { "sap.m": {}, "sap.f": {}, "sap.ui.core": {} } },
+    "rootView": { "viewName": "product.catalog.view.App", "type": "XML", "async": true, "id": "app" },
+    "contentDensities": { "compact": true, "cozy": true },
+    "resourceRoots": { "product.catalog": "./" },
+    "models": {
+      "i18n": { "type": "sap.ui.model.resource.ResourceModel", "settings": { "bundleName": "product.catalog.i18n.i18n" } }
+    },
+    "routing": { "config": { "routerClass": "sap.m.routing.Router", "viewType": "XML", "viewPath": "product.catalog.view", "controlId": "app", "controlAggregation": "pages", "async": true }, "routes": [{ "name": "main", "pattern": "", "target": "main" }], "targets": { "main": { "viewName": "Catalog", "viewLevel": 1 } } }
+  }
+}

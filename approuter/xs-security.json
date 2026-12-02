@@ -1,0 +1,12 @@
+{
+  "xsappname": "product-catalog",
+  "tenant-mode": "dedicated",
+  "description": "Product Catalog UI authorization entry point",
+  "scopes": [
+    { "name": "$XSAPPNAME.User", "description": "Authenticated access to the Product Catalog application" }
+  ],
+  "role-templates": [
+    { "name": "CatalogUser", "description": "Launch the Product Catalog application", "scope-references": ["$XSAPPNAME.User"] }
+  ],
+  "oauth2-configuration": { "redirect-uris": ["https://*.hana.ondemand.com/**"] }
+}

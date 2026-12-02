@@ -1,0 +1,8 @@
+@EndUserText.label: 'Product Catalog read access'
+@MappingRole: true
+define role ZC_PCATPRODUCT {
+  grant select on ZI_PCatProduct
+    where ( ) = aspect pfcg_auth( ZPCAT, ACTVT = '03' );
+  grant select on ZC_PCatProduct
+    where ( ) = aspect pfcg_auth( ZPCAT, ACTVT = '03' );
+}

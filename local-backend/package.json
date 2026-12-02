@@ -1,0 +1,35 @@
+{
+  "name": "product-catalog-local-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local OData V4 backend backed by PostgreSQL for Product Catalog development",
+  "scripts": {
+    "start": "cds watch --profile pg",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:deploy": "cds deploy --profile pg"
+  },
+  "dependencies": {
+    "@cap-js/postgres": "^2.0.0",
+    "@sap/cds": "^9.0.0"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9.0.0"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "[pg]": {
+          "kind": "postgres",
+          "credentials": {
+            "host": "localhost",
+            "port": 5433,
+            "user": "product_catalog",
+            "password": "local_dev_only",
+            "database": "product_catalog"
+          }
+        }
+      }
+    }
+  }
+}

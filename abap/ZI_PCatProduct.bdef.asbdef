@@ -1,0 +1,31 @@
+managed implementation in class ZBP_I_PCATPRODUCT unique;
+strict ( 2 );
+
+define behavior for ZI_PCatProduct alias Product
+persistent table zpcat_product
+etag master LocalLastChangedAt
+lock master
+authorization master ( global )
+{
+  create;
+  delete;
+  field ( readonly, numbering : managed ) ProductUUID;
+  field ( readonly ) ProductID;
+  field ( mandatory ) ProductName, Category, Price, CurrencyCode;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LocalLastChangedAt;
+  determination generateProductID on modify { create; }
+  validation validateProduct on save { create; field ProductName, Category, Price, CurrencyCode; }
+  mapping for zpcat_product {
+    ProductUUID = product_uuid;
+    ProductID = product_id;
+    ProductName = product_name;
+    Category = category;
+    Description = description;
+    Price = price;
+    CurrencyCode = currency_code;
+    CreatedAt = created_at;
+    CreatedBy = created_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

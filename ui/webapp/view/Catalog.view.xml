@@ -1,0 +1,40 @@
+<mvc:View controllerName="product.catalog.controller.Catalog" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:core="sap.ui.core">
+  <f:DynamicPage id="catalogPage" headerExpanded="true" fitContent="true">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading><Title text="{i18n>appTitle}" level="H1" /></f:heading>
+        <f:expandedContent><Text text="{i18n>catalogSubtitle}" /></f:expandedContent>
+        <f:actions>
+          <Button text="{i18n>signIn}" icon="sap-icon://log" type="Transparent" press=".onSignIn" />
+          <Button text="{i18n>register}" type="Transparent" press=".onRegister" />
+          <Button text="{i18n>addProduct}" icon="sap-icon://add" type="Emphasized" press=".onAdd" />
+        </f:actions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:header>
+      <f:DynamicPageHeader pinnable="false">
+        <SearchField id="search" width="100%" placeholder="{i18n>searchPlaceholder}" liveChange=".onSearch" search=".onSearch" />
+      </f:DynamicPageHeader>
+    </f:header>
+    <f:content>
+      <Table id="products" growing="true" growingScrollToLoad="true" noDataText="{i18n>emptyCatalog}" busyIndicatorDelay="0" items="{path: '/Products', parameters: {$select: 'ProductUUID,ProductID,ProductName,Category,Description,Price,CurrencyCode', $orderby: 'ProductName'}}">
+        <columns>
+          <Column><Text text="{i18n>productId}" /></Column>
+          <Column><Text text="{i18n>productName}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>category}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>price}" /></Column>
+          <Column width="4rem" hAlign="Center"><Text text="" /></Column>
+        </columns>
+        <items><ColumnListItem vAlign="Middle">
+          <cells>
+            <ObjectIdentifier title="{ProductID}" />
+            <ObjectIdentifier title="{ProductName}" text="{Description}" />
+            <Text text="{Category}" />
+            <ObjectNumber number="{Price}" unit="{CurrencyCode}" />
+            <Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>deleteProduct}" press=".onDelete" />
+          </cells>
+        </ColumnListItem></items>
+      </Table>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

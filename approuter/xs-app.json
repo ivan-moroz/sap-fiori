@@ -1,0 +1,21 @@
+{
+  "welcomeFile": "index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/sap/opu/odata4/(.*)$",
+      "target": "/sap/opu/odata4/$1",
+      "destination": "S4HANA",
+      "authenticationType": "xsuaa",
+      "scope": ["$XSAPPNAME.User"],
+      "csrfProtection": true
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "$1",
+      "service": "html5-apps-repo-rt",
+      "authenticationType": "xsuaa",
+      "scope": ["$XSAPPNAME.User"]
+    }
+  ]
+}
