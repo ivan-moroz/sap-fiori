@@ -11,10 +11,12 @@ authorization master ( global )
   delete;
   field ( readonly, numbering : managed ) ProductUUID;
   field ( readonly ) ProductID;
+  field ( readonly ) StockQuantity;
   field ( mandatory ) ProductName, Category, Price, CurrencyCode;
   field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LocalLastChangedAt;
   determination generateProductID on modify { create; }
   validation validateProduct on save { create; field ProductName, Category, Price, CurrencyCode; }
+  validation validateNoStockHistory on save { delete; }
   mapping for zpcat_product {
     ProductUUID = product_uuid;
     ProductID = product_id;

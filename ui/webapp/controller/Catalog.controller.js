@@ -3,9 +3,10 @@ sap.ui.define([
   "sap/ui/core/Fragment",
   "sap/ui/model/Filter",
   "sap/ui/model/FilterOperator",
+  "sap/ui/core/Messaging",
   "sap/m/MessageBox",
   "sap/m/MessageToast"
-], function (Controller, Fragment, Filter, FilterOperator, MessageBox, MessageToast) {
+], function (Controller, Fragment, Filter, FilterOperator, Messaging, MessageBox, MessageToast) {
   "use strict";
 
   return Controller.extend("product.catalog.controller.Catalog", {
@@ -22,6 +23,10 @@ sap.ui.define([
       if (this._addDialog) {
         this._addDialog.destroy();
         this._addDialog = null;
+      }
+      if (this._stockDialog) {
+        this._stockDialog.destroy();
+        this._stockDialog = null;
       }
     },
 
@@ -104,6 +109,94 @@ sap.ui.define([
 
     onCancel: function () {
       this._addDialog.close();
+    },
+
+    onAddStock: async function (event) {
+      await this._openStockDialog(event, "add");
+    },
+
+    onRemoveStock: async function (event) {
+      await this._openStockDialog(event, "remove");
+    },
+
+    _openStockDialog: async function (event, mode) {
+      const stockContext = event.getSource().getBindingContext();
+      try {
+        if (!this._stockDialog) {
+          this._stockDialogPromise ||= Fragment.load({
+              id: this.getView().getId(),
+              name: "product.catalog.view.AddStock",
+              controller: this
+            }).then((dialog) => {
+              this._stockDialog = dialog;
+              this.getView().addDependent(dialog);
+              return dialog;
+            }).finally(() => { this._stockDialogPromise = null; });
+          await this._stockDialogPromise;
+        }
+        const removing = mode === "remove";
+        this._stockDialog.data("stockMode", mode);
+        this._stockDialog.setBindingContext(stockContext);
+        this._stockDialog.setTitle(this._text(removing ? "removeStock" : "addStock"));
+        this.byId("stockQuantityLabel").setText(this._text(removing ? "stockQuantityRemoveLabel" : "stockQuantityLabel"));
+        this.byId("stockActionButton").setText(this._text(removing ? "removeStock" : "addStock"));
+        this.byId("stockQuantity").setValue("");
+        this.byId("stockReference").setValue("");
+        this._stockDialog.open();
+      } catch (error) {
+        MessageBox.error(this._message(error));
+      }
+    },
+
+    onSaveStock: async function () {
+      const quantityText = this.byId("stockQuantity").getValue().trim();
+      const quantity = Number(quantityText);
+      if (!quantityText || !Number.isFinite(quantity) || quantity <= 0) {
+        MessageBox.warning(this._text("invalidStockQuantity"));
+        return;
+      }
+
+      const removing = this._stockDialog.data("stockMode") === "remove";
+      const stockContext = this._stockDialog.getBindingContext();
+      if (removing) {
+        const confirmed = await new Promise((resolve) => MessageBox.confirm(
+          this._text("confirmStockRemoval", [quantityText, stockContext.getProperty("ProductName")]),
+          { actions: [MessageBox.Action.OK, MessageBox.Action.CANCEL], emphasizedAction: MessageBox.Action.OK, onClose: resolve }
+        ));
+        if (confirmed !== MessageBox.Action.OK) return;
+      }
+
+      const table = this.byId("products");
+      table.setBusy(true);
+      try {
+        const list = this.getView().getModel().bindList("/StockMovements", null, null, null, { $$updateGroupId: "catalogChanges" });
+        const messageModel = Messaging.getMessageModel();
+        const previousErrors = messageModel.getData().filter((message) => message.type === "Error");
+        if (previousErrors.length) Messaging.removeMessages(previousErrors);
+        list.create({
+          ProductUUID: stockContext.getProperty("ProductUUID"),
+          Quantity: removing ? -quantity : quantity,
+          Reference: this.byId("stockReference").getValue().trim()
+        });
+        await this.getView().getModel().submitBatch("catalogChanges");
+        const backendError = messageModel.getData().find((message) => message.type === "Error");
+        if (backendError) {
+          throw new Error(backendError.message || this._text("stockMovementFailed"));
+        }
+        this._stockDialog.close();
+        this.byId("stockQuantity").setValue("");
+        this.byId("stockReference").setValue("");
+        this.byId("products").getBinding("items").refresh();
+        MessageToast.show(this._text(removing ? "stockRemoved" : "stockAdded"));
+      } catch (error) {
+        MessageBox.error(this._message(error));
+      } finally {
+        table.setBusy(false);
+      }
+    },
+
+    onCancelStock: function () {
+      this._stockDialog.close();
     },
 
     onDelete: function (event) {

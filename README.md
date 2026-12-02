@@ -12,7 +12,7 @@ A SAPUI5 application using the Horizon theme, ABAP RAP, CDS and OData V4. Produc
 
 ## Architecture and identity
 
-The UI5 application consumes the RAP OData V4 service. RAP stores products in `ZPCAT_PRODUCT` and validates data on the server. CDS DCL and PFCG authorization object `ZPCAT` protect reads. The RAP authorization handler checks create and delete operations. Assign `ZPCAT_USER` (display) to catalog readers and `ZPCAT_ADMIN` (display, create, delete) to product administrators.
+The UI5 application consumes the RAP OData V4 service. RAP stores products in `ZPCAT_PRODUCT` and immutable stock movements in `ZPCAT_STOCK_MOVE`; the current stock balance is calculated from the movement ledger. CDS DCL and PFCG authorization object `ZPCAT` protect reads and writes. Assign `ZPCAT_USER` (display) to catalog readers and `ZPCAT_ADMIN` (display, create, delete products, receive stock) to product administrators.
 
 Authentication is delegated to the SAP S/4HANA ABAP authentication stack (for example, SAML 2.0 or corporate SSO), or to SAP BTP XSUAA configured to trust SAP Cloud Identity Services (IAS) and use an approved S/4HANA destination authentication/principal propagation method. This application does not create, store or verify passwords. Account registration is handled by IAS or the corporate identity provider if tenant policy permits self-registration; otherwise, administrators provision accounts and roles. Set `loginUrl` and, if supported, `registerUrl` in `ui/webapp/config.js` to the organization's identity-provider pages.
 
@@ -25,7 +25,7 @@ The ABAP backend is not a Node.js process and cannot be started with `npm start`
 Prerequisites: access to a development SAP S/4HANA or ABAP Platform system that supports managed RAP business objects and OData V4 UI service bindings, ADT in Eclipse, and development/transport authorizations. Some CDS types or annotations may require adjustments for the target release.
 
 1. In ADT, connect to the target ABAP system and create package `ZPRODUCT_CATALOG`.
-2. Create the repository objects from `abap/` in the order listed in [abap/README.md](abap/README.md): database table, interface and projection CDS views, CDS access control, behavior definitions and behavior pool, then service definition. Use each filename's object type and name when creating the ADT object, and paste/import its source. Activate each object and resolve any syntax issues for the installed S/4HANA release.
+2. Create the repository objects from `abap/` in the order listed in [abap/README.md](abap/README.md): persistence tables, interface and projection CDS views, CDS access control, behavior definitions and behavior pools, then service definition. Use each filename's object type and name when creating the ADT object, and paste/import its source. Activate each object and resolve any syntax issues for the installed S/4HANA release.
 3. In SU21, create authorization object `ZPCAT` with field `ACTVT`; use `03` for display, `01` for create and `06` for delete. In PFCG, create roles `ZPCAT_USER` and `ZPCAT_ADMIN`. Assign `03` to the user role and `03`, `01`, `06` to the admin role, generate the profiles, and assign users through the approved IAM process.
 4. In ADT, create service binding `ZUI_PRODUCT_CATALOG_O4` for service definition `ZUI_PRODUCT_CATALOG`; choose binding type **OData V4 - UI**. Activate the binding, then choose **Publish** in the service binding editor.
 5. Copy the service URL displayed by the binding editor. While signed in to SAP with an authorized account, open `<service-url>/$metadata` in a browser. A successful response is OData XML. Check that entity set `Products` is present in the metadata.
@@ -112,11 +112,12 @@ The `approuter/` files are configuration templates. The issuer, audience, scopes
 
 - Lists products and searches by product ID, name or category using server-side OData filtering.
 - Generates the product ID on the backend and validates the remaining required fields, positive price and three-character currency code.
+- Displays stock quantity derived from an append-only movement ledger. Administrators record receipts and issues as positive and negative quantities with an optional reference; the service records timestamp and user, checks that an issue does not exceed available stock, and disallows editing or deleting movements.
 - Confirms deletion before sending the request; RAP authorization protects the delete operation.
 - Delegates sign-in and account registration to SAP or the configured corporate identity provider.
 - Uses the Horizon theme and supports responsive layouts, busy states, empty results and error messages.
 
-Catalog entries are immutable after creation; update is not exposed.
+Catalog entries and stock movements are immutable after creation; update is not exposed. A product with stock movement history cannot be deleted, preserving the audit trail.
 
 ## Production considerations
 

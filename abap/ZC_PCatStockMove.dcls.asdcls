@@ -1,0 +1,8 @@
+@EndUserText.label: 'Product Stock Movement read access'
+@MappingRole: true
+define role ZC_PCATSTOCKMOVE {
+  grant select on ZI_PCatStockMove
+    where ( ) = aspect pfcg_auth( ZPCAT, ACTVT = '03' );
+  grant select on ZC_PCatStockMove
+    where ( ) = aspect pfcg_auth( ZPCAT, ACTVT = '03' );
+}

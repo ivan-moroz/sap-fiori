@@ -13,4 +13,14 @@ entity Products {
       CreatedBy         : String(12);
       LastChangedAt     : Timestamp;
       LocalLastChangedAt: Timestamp;
+      virtual StockQuantity : Decimal(15, 3);
+}
+
+entity StockMovements {
+  key MovementUUID : UUID;
+      ProductUUID   : UUID not null;
+      Quantity      : Decimal(15, 3) not null;
+      Reference     : String(80);
+      CreatedAt     : Timestamp;
+      CreatedBy     : String(12);
 }

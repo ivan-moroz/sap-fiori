@@ -12,6 +12,7 @@ define root view entity ZC_PCatProduct
       Description,
       Price,
       CurrencyCode,
+      StockQuantity,
       CreatedAt,
       CreatedBy,
       LastChangedAt,

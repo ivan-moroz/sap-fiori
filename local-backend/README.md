@@ -1,6 +1,6 @@
 # Local OData V4 Backend
 
-This development-only backend exposes the Product Catalog OData V4 entity set on the same URL path as the ABAP RAP service. It persists catalog records in PostgreSQL and supports OData metadata, server-side filtering, create, and delete operations. Product IDs are generated on the backend as `PRD-` plus a UUID fragment.
+This development-only backend exposes the Product Catalog OData V4 entity sets on the same URL path as the ABAP RAP service. It persists products and stock movements in PostgreSQL and supports OData metadata, server-side filtering, product create/delete, and stock receipt/issue creation. Product IDs are generated on the backend as `PRD-` plus a UUID fragment. Stock is calculated from an append-only movement ledger; each receipt or issue records signed quantity, optional reference, timestamp, and user.
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ PostgreSQL is exposed on host port `5433` to avoid conflicts with a locally inst
 http://localhost:4004/sap/opu/odata4/sap/zui_product_catalog_o4/srvd/sap/zui_product_catalog/0001/
 ```
 
-Verify that the service is running by opening its `$metadata` URL in a browser. The service starts with an empty PostgreSQL catalog; products added from the UI are persisted in the Docker volume `product_catalog_pgdata`.
+Verify that the service is running by opening its `$metadata` URL in a browser. The service starts with an empty PostgreSQL catalog; products and stock movements added from the UI are persisted in the Docker volume `product_catalog_pgdata`. Initial stock is zero. Use **Add stock** to record a receipt or **Remove stock** to record an issue. An issue cannot reduce stock below zero. Movements cannot be updated or deleted, and products with movement history cannot be deleted.
 
 In a second PowerShell window, start the SAPUI5 frontend:
 

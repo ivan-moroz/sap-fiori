@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="stockDialog" title="{i18n>addStock}" stretchOnPhone="true" contentWidth="32rem">
+    <content>
+      <VBox class="productFormContent">
+        <Label id="stockQuantityLabel" text="{i18n>stockQuantityLabel}" required="true" labelFor="stockQuantity" />
+        <Input id="stockQuantity" type="Number" required="true" />
+        <Label text="{i18n>stockReference}" labelFor="stockReference" />
+        <Input id="stockReference" maxLength="80" />
+      </VBox>
+    </content>
+    <beginButton><Button id="stockActionButton" text="{i18n>addStock}" type="Emphasized" press=".onSaveStock" /></beginButton>
+    <endButton><Button text="{i18n>cancel}" press=".onCancelStock" /></endButton>
+  </Dialog>
+</core:FragmentDefinition>

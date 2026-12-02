@@ -17,21 +17,27 @@
       </f:DynamicPageHeader>
     </f:header>
     <f:content>
-      <Table id="products" growing="true" growingScrollToLoad="true" noDataText="{i18n>emptyCatalog}" busyIndicatorDelay="0" items="{path: '/Products', parameters: {$select: 'ProductUUID,ProductID,ProductName,Category,Description,Price,CurrencyCode', $orderby: 'ProductName'}}">
+      <Table id="products" growing="true" growingScrollToLoad="true" noDataText="{i18n>emptyCatalog}" busyIndicatorDelay="0" items="{path: '/Products', parameters: {$select: 'ProductUUID,ProductID,ProductName,Category,Description,Price,CurrencyCode,StockQuantity', $orderby: 'ProductName'}}">
         <columns>
           <Column><Text text="{i18n>productId}" /></Column>
           <Column><Text text="{i18n>productName}" /></Column>
           <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>category}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>stockQuantity}" /></Column>
           <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>price}" /></Column>
-          <Column width="4rem" hAlign="Center"><Text text="" /></Column>
+          <Column width="9rem" hAlign="Center"><Text text="" /></Column>
         </columns>
         <items><ColumnListItem vAlign="Middle">
           <cells>
             <ObjectIdentifier title="{ProductID}" />
             <ObjectIdentifier title="{ProductName}" text="{Description}" />
             <Text text="{Category}" />
+            <ObjectNumber number="{StockQuantity}" unit="{i18n>stockUnits}" />
             <ObjectNumber number="{Price}" unit="{CurrencyCode}" />
-            <Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>deleteProduct}" press=".onDelete" />
+            <HBox justifyContent="Center">
+              <Button icon="sap-icon://add" type="Transparent" tooltip="{i18n>addStock}" press=".onAddStock" />
+              <Button icon="sap-icon://less" type="Transparent" tooltip="{i18n>removeStock}" press=".onRemoveStock" />
+              <Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>deleteProduct}" press=".onDelete" />
+            </HBox>
           </cells>
         </ColumnListItem></items>
       </Table>

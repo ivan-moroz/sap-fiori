@@ -1,4 +1,5 @@
 @EndUserText.label: 'Product Catalog OData V4 UI Service'
 define service ZUI_PRODUCT_CATALOG {
   expose ZC_PCatProduct as Products;
+  expose ZC_PCatStockMove as StockMovements;
 }

@@ -2,6 +2,8 @@
 @AccessControl.authorizationCheck: #CHECK
 define root view entity ZI_PCatProduct
   as select from zpcat_product
+  association [0..1] to ZI_PCatStockBalance as _StockBalance
+    on $projection.ProductUUID = _StockBalance.ProductUUID
 {
   key product_uuid as ProductUUID,
       product_id as ProductID,
@@ -19,5 +21,6 @@ define root view entity ZI_PCatProduct
       @Semantics.systemDateTime.lastChangedAt: true
       last_changed_at as LastChangedAt,
       @Semantics.systemDateTime.localInstanceLastChangedAt: true
-      local_last_changed_at as LocalLastChangedAt
+      local_last_changed_at as LocalLastChangedAt,
+      _StockBalance.StockQuantity as StockQuantity
 }

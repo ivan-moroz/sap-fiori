@@ -1,0 +1,22 @@
+managed implementation in class ZBP_I_PCATSTOCKMOVE unique;
+strict ( 2 );
+
+define root view entity ZI_PCatStockMove alias StockMovement
+persistent table zpcat_stock_move
+lock master
+authorization master ( global )
+{
+  create;
+  field ( readonly, numbering : managed ) MovementUUID;
+  field ( mandatory ) ProductUUID, Quantity;
+  field ( readonly ) CreatedAt, CreatedBy;
+  validation validateStockMovement on save { create; field ProductUUID, Quantity; }
+  mapping for zpcat_stock_move {
+    MovementUUID = movement_uuid;
+    ProductUUID = product_uuid;
+    Quantity = quantity;
+    Reference = reference;
+    CreatedAt = created_at;
+    CreatedBy = created_by;
+  }
+}

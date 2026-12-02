@@ -12,6 +12,8 @@ CLASS lhc_Product DEFINITION INHERITING FROM cl_abap_behavior_handler.
       IMPORTING keys FOR Product~generateProductID.
     METHODS validateProduct FOR VALIDATION
       IMPORTING keys FOR Product~validateProduct.
+    METHODS validateNoStockHistory FOR VALIDATION
+      IMPORTING keys FOR Product~validateNoStockHistory.
 ENDCLASS.
 
 CLASS lhc_Product IMPLEMENTATION.
@@ -67,6 +69,22 @@ CLASS lhc_Product IMPLEMENTATION.
         APPEND VALUE #( %tky = product-%tky
           %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
                                         text = 'Currency must be an ISO currency code.' ) )
+          TO reported-Product.
+      ENDIF.
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD validateNoStockHistory.
+    LOOP AT keys INTO DATA(key).
+      SELECT SINGLE movement_uuid
+        FROM zpcat_stock_move
+        WHERE product_uuid = @key-ProductUUID
+        INTO @DATA(movement_uuid).
+
+      IF sy-subrc = 0.
+        APPEND VALUE #( %tky = key-%tky
+          %msg = new_message_with_text( severity = if_abap_behv_message=>severity-error
+                                        text = 'Products with stock movement history cannot be deleted.' ) )
           TO reported-Product.
       ENDIF.
     ENDLOOP.
