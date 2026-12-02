@@ -229,7 +229,11 @@ sap.ui.define([
 
     onSignIn: function () {
       const config = window.PRODUCT_CATALOG_CONFIG || {};
-      window.location.assign(config.loginUrl || config.serviceUrl || window.location.href);
+      if (config.loginUrl) {
+        window.location.assign(config.loginUrl);
+      } else {
+        MessageBox.information(this._text("signInManaged"));
+      }
     },
 
     onRegister: function () {
