@@ -13,6 +13,7 @@ const serviceUrl = normalizedBackendUrl.includes('/sap/opu/odata4/')
 const config = {
   serviceUrl,
   ui5ResourceUrl: 'https://ui5.sap.com/1.120.52/resources/',
+  componentPreload: 'async',
   loginUrl: '',
   registerUrl: ''
 };

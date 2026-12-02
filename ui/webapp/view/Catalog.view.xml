@@ -35,7 +35,8 @@
             <ObjectIdentifier title="{ProductID}" />
             <ObjectIdentifier title="{ProductName}" text="{Description}" />
             <Text text="{Category}" />
-            <ObjectNumber number="{StockQuantity}" unit="{i18n>stockUnits}" />
+            <ObjectNumber
+              number="{path: 'StockQuantity', type: 'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 0, maxFractionDigits: 0, groupingEnabled: true }}" />
             <ObjectNumber number="{Price}" unit="{CurrencyCode}" />
             <HBox justifyContent="Center">
               <Button icon="sap-icon://add" type="Transparent" tooltip="{i18n>addStock}" press=".onAddStock" />

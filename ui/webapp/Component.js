@@ -37,7 +37,9 @@ sap.ui.define([
       if (language !== "uk" && language !== "en") return;
       this.setModel(new ResourceModel({
         bundleName: "product.catalog.i18n.i18n",
-        bundleLocale: language
+        bundleLocale: language,
+        supportedLocales: ["", "uk"],
+        fallbackLocale: ""
       }), "i18n");
       const appModel = this.getModel("app");
       if (appModel) appModel.setProperty("/language", language);
