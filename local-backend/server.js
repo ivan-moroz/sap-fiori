@@ -5,11 +5,16 @@ if (process.env.NODE_ENV !== 'production') {
 const cds = require('@sap/cds');
 
 cds.on('bootstrap', (app) => {
-  const allowedOrigin = process.env.FRONTEND_ORIGIN;
+  const allowedOrigins = new Set(
+    (process.env.FRONTEND_ORIGIN || '')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  );
 
   app.use((request, response, next) => {
     const origin = request.headers.origin;
-    if (origin && origin === allowedOrigin) {
+    if (origin && allowedOrigins.has(origin)) {
       response.setHeader('Access-Control-Allow-Origin', origin);
       response.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PATCH, DELETE, OPTIONS');
       response.setHeader('Access-Control-Allow-Headers', request.headers['access-control-request-headers'] || 'Content-Type, X-CSRF-Token, If-Match, Prefer, OData-Version');
@@ -18,7 +23,7 @@ cds.on('bootstrap', (app) => {
     }
 
     if (request.method === 'OPTIONS') {
-      if (!origin || origin !== allowedOrigin) {
+      if (!origin || !allowedOrigins.has(origin)) {
         response.sendStatus(403);
         return;
       }

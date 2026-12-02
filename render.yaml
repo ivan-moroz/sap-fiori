@@ -35,7 +35,7 @@ services:
           name: product-catalog-db
           property: database
       - key: FRONTEND_ORIGIN
-        value: https://product-catalog-ui.onrender.com
+        value: https://product-catalog-ui-csjv.onrender.com
 
   - type: web
     name: product-catalog-ui
