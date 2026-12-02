@@ -1,6 +1,6 @@
 # Product Catalog — SAP Fiori / S/4HANA
 
-A SAPUI5 application using the Horizon theme, ABAP RAP, CDS and OData V4. Product records are persisted in an SAP S/4HANA database table; the application does not use mock data as its catalog source.
+A SAPUI5 application using the Horizon theme and OData V4. The default local and Render deployments persist product records in PostgreSQL through a CAP service; an ABAP RAP service on SAP S/4HANA can be configured as an alternative backend. The catalog uses persisted database records, not mock data.
 
 ## Project structure
 

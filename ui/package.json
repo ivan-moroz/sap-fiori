@@ -2,7 +2,7 @@
   "name": "product-catalog",
   "version": "1.0.0",
   "private": true,
-  "description": "SAPUI5 Product Catalog consuming ABAP RAP OData V4",
+  "description": "SAPUI5 Product Catalog consuming an OData V4 service",
   "scripts": {
     "start": "ui5 serve --port 8080 --open index.html",
     "start:no-open": "ui5 serve --port 8080",
