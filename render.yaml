@@ -1,6 +1,7 @@
 services:
   - type: web
     name: product-catalog-api
+    autoDeployTrigger: commit
     runtime: node
     plan: free
     rootDir: local-backend
@@ -39,6 +40,7 @@ services:
 
   - type: web
     name: product-catalog-ui
+    autoDeployTrigger: commit
     runtime: static
     rootDir: ui
     buildCommand: npm install --include=dev && npm run build:render
