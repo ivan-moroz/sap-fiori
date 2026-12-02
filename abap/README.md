@@ -1,4 +1,6 @@
-# ABAP repository objects
+# Optional ABAP RAP templates (not currently deployed)
+
+The current application uses the CAP OData V4 service and PostgreSQL for local and Render deployments. These ABAP RAP files are optional source templates only; they are not connected to or used by the running application, and have not been deployed or verified in an SAP S/4HANA system. The notes below apply only if this backend is adopted later.
 
 Create these objects in package `ZPRODUCT_CATALOG` through ADT. The filenames identify the repository object and contain source for paste/import. Activate in dependency order:
 
