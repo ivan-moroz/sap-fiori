@@ -4,10 +4,11 @@
   "private": true,
   "description": "Local OData V4 backend backed by PostgreSQL for Product Catalog development",
   "scripts": {
-    "start": "cds watch --profile pg",
+    "start": "node server.js",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
-    "db:deploy": "cds deploy --profile pg"
+    "db:deploy": "cds deploy --profile pg",
+    "db:deploy:render": "cds deploy"
   },
   "dependencies": {
     "@cap-js/postgres": "^2.0.0",

@@ -6,7 +6,8 @@
   "scripts": {
     "start": "ui5 serve --port 8080 --open index.html",
     "start:no-open": "ui5 serve --port 8080",
-    "build": "ui5 build --all --clean-dest"
+    "build": "ui5 build --all --clean-dest",
+    "build:render": "npm run build && node scripts/render-build.js"
   },
   "devDependencies": {
     "@ui5/cli": "^4.0.0"

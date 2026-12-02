@@ -54,3 +54,5 @@ To delete the local database and all product records, run `docker compose down -
 ## Scope and security
 
 This service is for local development only. The PostgreSQL password in `compose.yaml` is a disposable local development credential. The local service does not implement SAP authentication, IAS registration, or PFCG authorization. Use the ABAP RAP backend and SAP identity configuration for authentication, authorization, and production deployment. PostgreSQL exercises the OData contract and persistence flow; it does not emulate SAP HANA SQL behavior, ABAP RAP runtime behavior, or SAP authorization.
+
+For a non-sensitive hosted demonstration, the repository root contains a Render Blueprint for this CAP service, a static SAPUI5 site, and managed PostgreSQL. See the root README section **Deploy the demo stack to Render**. The Render deployment remains an unauthenticated PostgreSQL emulator and is not suitable for production or confidential data.

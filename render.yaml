@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: product-catalog-api
+    runtime: node
+    plan: free
+    rootDir: local-backend
+    buildCommand: npm install --include=dev && npm run db:deploy:render
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CDS_REQUIRES_DB_KIND
+        value: postgres
+      - key: CDS_REQUIRES_DB_CREDENTIALS_HOST
+        fromDatabase:
+          name: product-catalog-db
+          property: host
+      - key: CDS_REQUIRES_DB_CREDENTIALS_PORT
+        fromDatabase:
+          name: product-catalog-db
+          property: port
+      - key: CDS_REQUIRES_DB_CREDENTIALS_USER
+        fromDatabase:
+          name: product-catalog-db
+          property: user
+      - key: CDS_REQUIRES_DB_CREDENTIALS_PASSWORD
+        fromDatabase:
+          name: product-catalog-db
+          property: password
+      - key: CDS_REQUIRES_DB_CREDENTIALS_DATABASE
+        fromDatabase:
+          name: product-catalog-db
+          property: database
+      - key: FRONTEND_ORIGIN
+        value: https://product-catalog-ui.onrender.com
+
+  - type: web
+    name: product-catalog-ui
+    runtime: static
+    rootDir: ui
+    buildCommand: npm install --include=dev && npm run build:render
+    staticPublishPath: dist
+    envVars:
+      - key: CAP_SERVICE_URL
+        fromService:
+          type: web
+          name: product-catalog-api
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: product-catalog-db
+    databaseName: product_catalog
+    user: product_catalog
+    plan: free
+    postgresMajorVersion: "16"

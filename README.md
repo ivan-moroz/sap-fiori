@@ -108,6 +108,20 @@ cf deploy mta_archives/product-catalog_1.0.0.mtar
 
 The `approuter/` files are configuration templates. The issuer, audience, scopes, destination authentication and principal propagation settings must match the target landscape.
 
+## Deploy the demo stack to Render
+
+The included Render Blueprint deploys three resources: the SAPUI5 frontend as a static site, the local CAP OData V4 backend as a Node.js web service, and PostgreSQL as its database. This is the PostgreSQL contract emulator, not an SAP HANA or ABAP RAP deployment. The CAP backend included here has no SAP/IAS authentication; anyone who can reach its public URL can read and change demo catalog data. Use it only for non-sensitive demonstrations, not production data.
+
+1. Push this repository to a GitHub repository that Render can access.
+2. In the Render Dashboard, choose **New +** → **Blueprint** and connect the repository. Render reads the root `render.yaml` and proposes the `product-catalog-ui`, `product-catalog-api`, and `product-catalog-db` resources.
+3. Review the resources and select **Apply**. The frontend build uses the SAPUI5 1.120.0 CDN; allow outbound access to `ui5.sap.com` for browsers using the deployed site.
+4. Wait for the database, API and static-site deploys to complete. Open the static site URL `https://product-catalog-ui.onrender.com`. The root route serves the application; the UI build writes the API URL into `config.js` and uses the API's public HTTPS URL.
+5. Confirm the API is healthy at `https://product-catalog-api.onrender.com/health` and check OData metadata at `https://product-catalog-api.onrender.com/sap/opu/odata4/sap/zui_product_catalog_o4/srvd/sap/zui_product_catalog/0001/$metadata`.
+
+The Blueprint supplies PostgreSQL connection fields from the Render database resource and runs `cds deploy` during the API build to create/update the schema. The API accepts browser CORS requests only from the configured frontend origin. If you rename either Render service or add a custom domain, update `FRONTEND_ORIGIN` on the API and the service URL used by the UI build, then redeploy. The free PostgreSQL plan expires 30 days after creation and has limited storage; upgrade it before expiry to keep the database and its data. Free web services can sleep when idle. See [Render's free instance limits](https://render.com/docs/free).
+
+To deploy the actual SAP backend, publish the ABAP RAP OData V4 service in an SAP S/4HANA system and use the approved SAP/BTP hosting, identity and destination setup described above. Render does not supply SAP HANA, ABAP RAP, SAP identity, or SAP service bindings for this repository.
+
 ## Application behavior
 
 - Lists products and searches by product ID, name or category using server-side OData filtering.

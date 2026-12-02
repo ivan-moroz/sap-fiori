@@ -6,10 +6,20 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Product Catalog</title>
   <script src="config.js"></script>
-  <script id="sap-ui-bootstrap" src="resources/sap-ui-core.js"
-    data-sap-ui-theme="sap_horizon" data-sap-ui-compat-version="edge"
-    data-sap-ui-async="true" data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
-    data-sap-ui-resource-roots='{"product.catalog":"./"}'></script>
+  <script>
+    (function () {
+      var config = window.PRODUCT_CATALOG_CONFIG || {};
+      var script = document.createElement("script");
+      script.id = "sap-ui-bootstrap";
+      script.src = (config.ui5ResourceUrl || "resources/") + "sap-ui-core.js";
+      script.setAttribute("data-sap-ui-theme", "sap_horizon");
+      script.setAttribute("data-sap-ui-compat-version", "edge");
+      script.setAttribute("data-sap-ui-async", "true");
+      script.setAttribute("data-sap-ui-on-init", "module:sap/ui/core/ComponentSupport");
+      script.setAttribute("data-sap-ui-resource-roots", '{"product.catalog":"./"}');
+      document.head.appendChild(script);
+    }());
+  </script>
 </head>
 <body class="sapUiBody sapUiSizeCompact" id="content">
   <div data-sap-ui-component data-name="product.catalog" data-id="container" data-settings='{"id":"productCatalog"}'></div>
