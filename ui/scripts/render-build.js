@@ -12,7 +12,7 @@ const serviceUrl = normalizedBackendUrl.includes('/sap/opu/odata4/')
   : `${normalizedBackendUrl}/sap/opu/odata4/sap/zui_product_catalog_o4/srvd/sap/zui_product_catalog/0001/`;
 const config = {
   serviceUrl,
-  ui5ResourceUrl: 'https://ui5.sap.com/1.120.0/resources/',
+  ui5ResourceUrl: 'https://ui5.sap.com/1.120.52/resources/',
   loginUrl: '',
   registerUrl: ''
 };

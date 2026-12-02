@@ -12,7 +12,7 @@ A SAPUI5 application using the Horizon theme, ABAP RAP, CDS and OData V4. Produc
 
 ## Architecture and identity
 
-The UI5 application consumes the RAP OData V4 service. RAP stores products in `ZPCAT_PRODUCT` and immutable stock movements in `ZPCAT_STOCK_MOVE`; the current stock balance is calculated from the movement ledger. CDS DCL and PFCG authorization object `ZPCAT` protect reads and writes. Assign `ZPCAT_USER` (display) to catalog readers and `ZPCAT_ADMIN` (display, create, delete products, receive stock) to product administrators.
+The UI5 application consumes the RAP OData V4 service. The Render build pins SAPUI5 1.120.52, the latest available patch in the 1.120 long-term maintenance line. RAP stores products in `ZPCAT_PRODUCT` and immutable stock movements in `ZPCAT_STOCK_MOVE`; the current stock balance is calculated from the movement ledger. CDS DCL and PFCG authorization object `ZPCAT` protect reads and writes. Assign `ZPCAT_USER` (display) to catalog readers and `ZPCAT_ADMIN` (display, create, delete products, receive stock) to product administrators.
 
 Authentication is delegated to the SAP S/4HANA ABAP authentication stack (for example, SAML 2.0 or corporate SSO), or to SAP BTP XSUAA configured to trust SAP Cloud Identity Services (IAS) and use an approved S/4HANA destination authentication/principal propagation method. This application does not create, store or verify passwords. Account registration is handled by IAS or the corporate identity provider if tenant policy permits self-registration; otherwise, administrators provision accounts and roles. Set `loginUrl` and, if supported, `registerUrl` in `ui/webapp/config.js` to the organization's identity-provider pages.
 
@@ -114,7 +114,7 @@ The included Render Blueprint deploys the SAPUI5 frontend as a static site and t
 
 1. Push this repository to a GitHub repository that Render can access.
 2. In the Render Dashboard, choose **New +** → **Blueprint** and connect the repository. Render reads the root `render.yaml` and proposes the `product-catalog-ui`, `product-catalog-api`, and `product-catalog-db` resources.
-3. Review the resources and select **Apply**. The frontend build uses the SAPUI5 1.120.0 CDN; allow outbound access to `ui5.sap.com` for browsers using the deployed site.
+3. Review the resources and select **Apply**. The frontend uses the SAPUI5 1.120.52 CDN; allow outbound access to `ui5.sap.com` for browsers using the deployed site.
 4. Wait for the database, API and static-site deploys to complete. Open the static site's actual `onrender.com` URL shown on its Render page. The root route serves the application; the UI build writes the API URL into `config.js` and uses the API's public HTTPS URL.
 5. Confirm the API is healthy at `https://product-catalog-api.onrender.com/health` and check OData metadata at `https://product-catalog-api.onrender.com/sap/opu/odata4/sap/zui_product_catalog_o4/srvd/sap/zui_product_catalog/0001/$metadata`.
 
