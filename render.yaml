@@ -10,6 +10,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: CDS_REQUIRES_AUTH_KIND
+        value: dummy
       - key: CDS_REQUIRES_DB_KIND
         value: postgres
       - key: CDS_REQUIRES_DB_CREDENTIALS_HOST

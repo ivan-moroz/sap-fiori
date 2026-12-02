@@ -110,7 +110,7 @@ The `approuter/` files are configuration templates. The issuer, audience, scopes
 
 ## Deploy the demo stack to Render
 
-The included Render Blueprint deploys three resources: the SAPUI5 frontend as a static site, the local CAP OData V4 backend as a Node.js web service, and PostgreSQL as its database. This is the PostgreSQL contract emulator, not an SAP HANA or ABAP RAP deployment. The CAP backend included here has no SAP/IAS authentication; anyone who can reach its public URL can read and change demo catalog data. Use it only for non-sensitive demonstrations, not production data.
+The included Render Blueprint deploys the SAPUI5 frontend as a static site and the local CAP OData V4 backend as a Node.js web service backed by PostgreSQL. This is the PostgreSQL contract emulator, not an SAP HANA or ABAP RAP deployment. The Render demo explicitly uses CAP's `dummy` authentication strategy so it can run without an SAP identity provider; anyone who can reach its public URL can read and change catalog data. Use it only for non-sensitive demonstrations, not production data.
 
 1. Push this repository to a GitHub repository that Render can access.
 2. In the Render Dashboard, choose **New +** → **Blueprint** and connect the repository. Render reads the root `render.yaml` and proposes the `product-catalog-ui`, `product-catalog-api`, and `product-catalog-db` resources.
