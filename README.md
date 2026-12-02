@@ -137,4 +137,3 @@ Catalog entries and stock movements are immutable after creation; update is not 
 ## Production considerations
 
 Use TLS, CSRF protection and managed SAP sessions. Configure identity-provider MFA and account recovery, provision PFCG roles through approved access governance, review audit/retention policy, and verify the app with separate reader and administrator accounts before transport. No credentials or product mock fixtures are included.
-
